@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pizza Delivery App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #fff8f0;
+    }
+    header {
+      background: #e63946;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    h2 { color: #e63946; }
+    .container {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px;
+    }
+    .menu, .cart, .checkout {
+      width: 30%;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .pizza {
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+    button {
+      background: #e63946;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+    button:hover {
+      background: #d62828;
+    }
+    ul { list-style: none; padding: 0; }
+    li { margin: 5px 0; }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍕 Pizza Delivery App</h1>
+  </header>
+  
+  <div class="container">
+    <!-- Menu -->
+     <div class="menu">
+      <h2>Menu</h2>
+      <div class="pizza">
+        <h3>Margherita</h3>
+        <p>Classic cheese & tomato</p>
+        <select id="size1">
+          <option value="200">Small - ₹200</option>
+          <option value="300">Medium - ₹300</option>
+          <option value="400">Large - ₹400</option>
+                   </select>
+        <button onclick="addToCart('Margherita', 'size1')">Add to Cart</button>
+      </div>
+      <div class="pizza">
+        <h3>Veggie Delight</h3>
+        <p>Loaded with fresh veggies</p>
+        <select id="size2">
+          <option value="250">Small - ₹250</option>
+          <option value="350">Medium - ₹350</option>
+          <option value="450">Large - ₹450</option>
+        </select>
+        <button onclick="addToCart('Veggie Delight', 'size2')">Add to Cart</button>
+      </div>
+      <div class="pizza">
+        <h3>Pepperoni</h3>
+        <p>Cheese & pepperoni</p>
+        <select id="size3">
+          <option value="300">Small - ₹300</option>
+          <option value="400">Medium - ₹400</option>
+          <option value="500">Large - ₹500</option>
+        </select>
+        <button onclick="addToCart('Pepperoni', 'size3')">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Cart -->
+    <div class="cart">
+      <h2>Cart</h2>
+      <ul id="cartItems"></ul>
+      <h3>Total: ₹<span id="total">0</span></h3>
+    </div>
+
+ <!-- Checkout -->
+    <div class="checkout">
+      <h2>Checkout</h2>
+      <form id="checkoutForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="text" id="phone" placeholder="Phone Number" required>
+        <textarea id="address" placeholder="Delivery Address" required></textarea>
+        <button type="submit">Place Order</button>
+      </form>
+      <p id="confirmation" style="color:green; font-weight:bold;"></p>
+    </div>
+  </div>
+
+  <script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(pizza, sizeId) {
+      const price = parseInt(document.getElementById(sizeId).value);
+      cart.push({ pizza, price });
+      total += price;
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartList = document.getElementById("cartItems");
+      cartList.innerHTML = "";
+      cart.forEach((item, index) => {
+        let li = document.createElement("li");
+        li.textContent = ${item.pizza} - ₹${item.price};
+        cartList.appendChild(li);
+      });
+      document.getElementById("total").textContent = total;
+    }
+
+    document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      if(cart.length === 0){
+        alert("Your cart is empty!");
+        return;
+      }
+ let name = document.getElementById("name").value;
+      let phone = document.getElementById("phone").value;
+      let address = document.getElementById("address").value;
+
+      document.getElementById("confirmation").textContent =
+        Thank you ${name}! Your order will be delivered to ${address}. 📦;
+
+      // Reset
+      cart = [];
+      total = 0;
+      updateCart();
+      this.reset();
+    });
+  </script>
+</body>
+</html>
